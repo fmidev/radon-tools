@@ -45,8 +45,8 @@ Requires:       hdf5
 Requires:	libfmigrib >= 25.6.17
 Requires:	libfmidb >= 24.4.18
 Requires:	libfminc >= 24.1.12
-Requires:	himan-lib >= 26.4.17
-Requires:	himan-plugins >= 26.4.17
+Requires:	himan-lib >= 26.9.10
+Requires:	himan-plugins >= 26.9.10
 Requires:	netcdf-cxx
 Requires:	eccodes
 Requires:	libs3 >= 4.1
