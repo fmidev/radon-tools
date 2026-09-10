@@ -33,7 +33,7 @@ def read_from_s3(bucket, key, offset, length):
 
 
 def get_forecast_type_id(producer_id):
-    if producer_id == 243 or producer_id == 260:
+    if producer_id == 243 or producer_id == 260 or producer_id == 261:
         return 4
     return 1
 
@@ -165,7 +165,7 @@ def read_files(producer_id, geometry_name):
     cur.execute(sql, (producer_id,))
     row = cur.fetchone()
 
-    if len(row) > 0:
+    if row is not None and len(row) > 0:
         level_id = int(row[0])
 
     sql = f"SELECT param_id,file_location,message_no,byte_offset,byte_length,level_value::int,file_protocol_id FROM {schema}.{table} WHERE forecast_type_id = %s AND forecast_period <= '24:00:00' AND param_id IN %s AND level_id = %s AND geometry_id = (SELECT id FROM geom WHERE name = %s) ORDER by param_id, level_value"
