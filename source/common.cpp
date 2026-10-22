@@ -37,7 +37,7 @@ std::string grid_to_radon::common::FormatInfoToString(std::shared_ptr<himan::inf
 
 std::string grid_to_radon::common::StripProtocol(const std::string& str)
 {
-	const static std::regex r("^(https)|(http)|(s3)*://");
+	const static std::regex r("^(https?|s3)://");
 
 	return regex_replace(str, r, "");
 }
