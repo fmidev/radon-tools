@@ -158,5 +158,11 @@ grid_to_radon::records grid_to_radon::S3GribLoader::ReadFileStream(const std::st
 	auto buffer = himan::s3::ReadFile(finfo);
 
 	std::unique_ptr<FILE> fp(fmemopen(buffer.data, buffer.length, "r"));
+
+	if (!fp)
+	{
+		logr.Fatal(fmt::format("Failed to open file {} from memory", theFileName));
+		himan::Abort();
+	}
 	return ProcessGribFile(std::move(fp), theFileName);
 }

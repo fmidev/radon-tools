@@ -193,10 +193,10 @@ std::pair<bool, records> NetCDFLoader::Load(const std::string& theInfile) const
 		return make_pair(false, records{});
 	}
 
-	itsLogger.Debug("Read " + std::to_string(reader.SizeZ()) + " levels,\n" + +"     " +
-	                std::to_string(reader.SizeX()) + " x coordinates,\n" + "     " + std::to_string(reader.SizeY()) +
-	                " y coordinates,\n" + "     " + std::to_string(reader.SizeT()) + " timesteps,\n" + "     " +
-	                std::to_string(reader.SizeParams()) + " parameters from file '" + theInfile + "'");
+	itsLogger.Debug(
+	    fmt::format("Read {} levels,\n     {} x coordinates,\n     {} y coordinates,\n     {} timesteps,\n     {} "
+	                "parameters from file '{}'",
+	                reader.SizeZ(), reader.SizeX(), reader.SizeY(), reader.SizeT(), reader.SizeParams(), theInfile));
 
 	/* Set struct fcinfo accordingly */
 

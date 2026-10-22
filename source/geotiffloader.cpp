@@ -77,7 +77,6 @@ std::pair<bool, grid_to_radon::records> grid_to_radon::GeoTIFFLoader::Load(const
 	for (auto& info : infos)
 	{
 		t.Start();
-		const std::string theFileName = grid_to_radon::common::MakeFileName(config, info, theInfile);
 		finfo.message_no = bandNo;
 
 		const auto ret = grid_to_radon::common::SaveToDatabase(config, info, radon, finfo);

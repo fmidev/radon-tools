@@ -18,7 +18,6 @@ extern grid_to_radon::Options options;
 
 using namespace std;
 
-bool grib1CacheInitialized = false, grib2CacheInitialized = false;
 std::mutex recordUpdateMutex;
 
 grid_to_radon::GribLoader::GribLoader() : g_success(0), g_skipped(0), g_failed(0)

@@ -166,7 +166,7 @@ void grid_to_radon::common::UpdateSSState(const grid_to_radon::records& recs)
 		const std::string uniqueId = fmt::format("{}_{}_{}_{}_{}_{}", rec.producer.Id(), rec.geometry_id, atime, period,
 		                                         fmt::underlying(rec.ftype.Type()), ftypeValue);
 
-		if (std::find(handled.begin(), handled.end(), uniqueId) != handled.end())
+		if (handled.count(uniqueId))
 		{
 			skippedCount++;
 			continue;
