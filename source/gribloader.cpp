@@ -65,7 +65,7 @@ pair<bool, grid_to_radon::records> grid_to_radon::GribLoader::Load(const string&
 		}
 	}
 
-	const bool retval = common::CheckForFailure(g_skipped, g_failed, g_success);
+	const bool retval = common::CheckForFailure(g_failed, g_skipped, g_success);
 
 	if (retval)
 	{
@@ -242,7 +242,7 @@ void grid_to_radon::GribLoader::Process(NFmiGribMessage& message, short threadId
 		}
 		else
 		{
-			g_failed++;
+			g_skipped++;
 		}
 	}
 	catch (const himan::HPExceptionType& e)

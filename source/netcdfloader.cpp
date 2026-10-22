@@ -28,6 +28,7 @@ extern grid_to_radon::Options options;
 using namespace grid_to_radon;
 
 static std::atomic<int> g_failedParams(0);
+static std::atomic<int> g_skippedParams(0);
 static std::atomic<int> g_succeededParams(0);
 
 std::map<std::string, short> pskip;
@@ -162,7 +163,7 @@ himan::param ReadParam(NFmiNetCDF& reader, const himan::producer& prod)
 	{
 		logr.Warning("NetCDF param " + ncname + " not supported");
 
-		g_failedParams++;
+		g_skippedParams++;
 		pskip[ncname] = 1;
 		return himan::param();
 	}
@@ -293,12 +294,7 @@ std::pair<bool, records> NetCDFLoader::Load(const std::string& theInfile) const
 		itsLogger.Debug(
 		    fmt::format("Wrote {} level {} to file '{}'", info->Param().Name(), info->Level(), finfo.file_location));
 
-		if (options.dry_run == false)
-		{
-			return std::make_pair(true, ret.second);
-		}
-
-		return std::make_pair(false, record());
+		return std::make_pair(true, ret.second);
 	};
 
 	const himan::forecast_type ftype(himan::kDeterministic);
@@ -351,7 +347,12 @@ std::pair<bool, records> NetCDFLoader::Load(const std::string& theInfile) const
 				const auto ret = Write(info);
 				if (ret.first)
 				{
+					g_succeededParams++;
 					recs.push_back(ret.second);
+				}
+				else
+				{
+					g_failedParams++;
 				}
 				timer.Stop();
 				itsLogger.Info(
@@ -392,18 +393,22 @@ std::pair<bool, records> NetCDFLoader::Load(const std::string& theInfile) const
 
 					if (ret.first)
 					{
+						g_succeededParams++;
 						recs.push_back(ret.second);
+					}
+					else
+					{
+						g_failedParams++;
 					}
 					timer.Stop();
 					itsLogger.Info(fmt::format("{} total {} ms", grid_to_radon::common::FormatInfoToString(info),
 					                           timer.GetTime()));
 				}
 			}
-			g_succeededParams++;
 		} while (reader.NextParam());
 	}
-	itsLogger.Info(
-	    fmt::format("Success with {} params, failed with {} params", int(g_succeededParams), int(g_failedParams)));
+	itsLogger.Info(fmt::format("Success with {} fields, failed with {} fields, skipped {} fields",
+	                           int(g_succeededParams), int(g_failedParams), int(g_skippedParams)));
 
 	common::UpdateSSState(recs);
 

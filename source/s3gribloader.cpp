@@ -80,6 +80,12 @@ grid_to_radon::records ProcessGribFile(std::unique_ptr<FILE> fp, const std::stri
 				g_success++;
 				recs.push_back(ret.second);
 			}
+			else
+			{
+				logr.Error(fmt::format("Failed to save message {} {} to database", messageNo,
+				                       grid_to_radon::common::FormatInfoToString(info)));
+				g_failed++;
+			}
 		}
 		catch (const himan::HPExceptionType& e)
 		{
