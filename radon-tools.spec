@@ -24,13 +24,13 @@ URL:            http://www.fmi.fi
 Source0: 	%{name}.tar.gz
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires:  libfmigrib-devel >= 25.6.17
-BuildRequires:  libfmidb-devel >= 24.4.18
+BuildRequires:  libfmidb-devel >= 26.12.2
 BuildRequires:  libfminc-devel >= 24.1.12
 BuildRequires:  eccodes-devel
 BuildRequires:  libs3-devel >= 4.1
-BuildRequires:  himan-lib >= 26.4.17
-BuildRequires:  himan-lib-devel >= 26.4.17
-BuildRequires:  himan-plugins-devel >= 26.4.17
+BuildRequires:  himan-lib >= 26.12.2
+BuildRequires:  himan-lib-devel >= 26.12.2
+BuildRequires:  himan-plugins-devel >= 26.12.2
 BuildRequires:  fmt-devel >= 12.1
 BuildRequires:  python3-scons
 BuildRequires:	gdal312-devel
@@ -43,10 +43,10 @@ BuildRequires:  geos313-devel
 BuildRequires:  proj97-devel
 Requires:       hdf5
 Requires:	libfmigrib >= 25.6.17
-Requires:	libfmidb >= 24.4.18
+Requires:	libfmidb >= 26.12.2
 Requires:	libfminc >= 24.1.12
-Requires:	himan-lib >= 26.9.10
-Requires:	himan-plugins >= 26.9.10
+Requires:	himan-lib >= 26.12.2
+Requires:	himan-plugins >= 26.12.2
 Requires:	netcdf-cxx
 Requires:	eccodes
 Requires:	libs3 >= 4.1
