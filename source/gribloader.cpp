@@ -1,5 +1,6 @@
 #include "gribloader.h"
 #include "common.h"
+#include "geostationary_grid.h"
 #include "plugin_factory.h"
 #include "timer.h"
 #include "util.h"
@@ -139,20 +140,45 @@ std::pair<std::shared_ptr<himan::configuration>, std::shared_ptr<himan::info<dou
 	// FirstPoint always returns "normal" latitude and longitude, but in radon we have
 	// rotated coordinates as the first point for rotated_latitude_longitude
 
-	const himan::point fp =
-	    (geom->Type() == himan::kRotatedLatitudeLongitude)
-	        ? dynamic_pointer_cast<himan::rotated_latitude_longitude_grid>(geom)->Rotate(geom->FirstPoint())
-	        : geom->FirstPoint();
+	map<string, string> geom_opts{{"projection_id", to_string(static_cast<int>(geom->Type()))}};
 
-	auto geomdef = radonpl->RadonDB().GetGeometryDefinition(geom->Ni(), geom->Nj(), fp.Y(), fp.X(), geom->Di(),
-	                                                        geom->Dj(), geom->Type());
+	if (geom->Type() == himan::kGeostationary)
+	{
+		geom_opts["ni"] = to_string(geom->Ni());
+		geom_opts["nj"] = to_string(geom->Nj());
+		auto gs = dynamic_pointer_cast<himan::geostationary_grid>(geom);
+		geom_opts["dx"] = to_string(gs->Dx());
+	}
+	else
+	{
+		const himan::point fp =
+		    (geom->Type() == himan::kRotatedLatitudeLongitude)
+		        ? dynamic_pointer_cast<himan::rotated_latitude_longitude_grid>(geom)->Rotate(geom->FirstPoint())
+		        : geom->FirstPoint();
+
+		geom_opts["first_lat"] = to_string(fp.Y());
+		geom_opts["first_lon"] = to_string(fp.X());
+		geom_opts["ni"] = to_string(geom->Ni());
+		geom_opts["nj"] = to_string(geom->Nj());
+		geom_opts["di"] = to_string(geom->Di());
+		geom_opts["dj"] = to_string(geom->Dj());
+	}
+
+	auto geomdef = radonpl->RadonDB().GetGeometryDefinition(geom_opts);
 
 	if (geomdef.empty())
 	{
 		himan::logger logr("gribloader");
-		logr.Warning(fmt::format("Geometry not found from radon: type '{}' first point {},{} ni/nj {} {} di/dj {} {}",
-		                         himan::HPGridTypeToString.at(geom->Type()), fp.X(), fp.Y(), geom->Ni(), geom->Nj(),
-		                         geom->Di(), geom->Dj()));
+
+		std::string logstr = [](const auto& m)
+		{
+			std::ostringstream ss;
+			for (const auto& [k, v] : m)
+				ss << (ss.tellp() > 0 ? " " : "") << k << "=" << v;
+			return ss.str();
+		}(geom_opts);
+
+		logr.Warning(fmt::format("Geometry not found from radon: {}", logstr));
 
 		throw himan::kFileMetaDataNotFound;
 	}
