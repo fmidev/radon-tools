@@ -156,12 +156,12 @@ std::pair<std::shared_ptr<himan::configuration>, std::shared_ptr<himan::info<dou
 		        ? dynamic_pointer_cast<himan::rotated_latitude_longitude_grid>(geom)->Rotate(geom->FirstPoint())
 		        : geom->FirstPoint();
 
-		geom_opts["first_lat"] = to_string(fp.Y());
-		geom_opts["first_lon"] = to_string(fp.X());
+		geom_opts["first_lat"] = fmt::format("{}", fp.Y());
+		geom_opts["first_lon"] = fmt::format("{}", fp.X());
 		geom_opts["ni"] = to_string(geom->Ni());
 		geom_opts["nj"] = to_string(geom->Nj());
-		geom_opts["di"] = to_string(geom->Di());
-		geom_opts["dj"] = to_string(geom->Dj());
+		geom_opts["di"] = fmt::format("{}", geom->Di());
+		geom_opts["dj"] = fmt::format("{}", geom->Dj());
 	}
 
 	auto geomdef = radonpl->RadonDB().GetGeometryDefinition(geom_opts);
